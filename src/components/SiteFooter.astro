@@ -1,6 +1,7 @@
 ---
 import { site } from '../config/site';
 
+
 const year = new Date().getFullYear();
 const contacts = [
   { label: 'GitHub', href: site.githubUrl, text: site.githubUrl.replace('https://', '') },
@@ -13,9 +14,8 @@ const contacts = [
 
 <footer class="foot on-dark">
   <div class="wrap foot-grid">
-    <p class="foot-name">{site.name}</p>
+    <h2 id="contact-h" class="foot-h">Contact</h2>
     <section class="foot-contact" aria-labelledby="contact-h">
-      <h2 id="contact-h" class="foot-h">Contact</h2>
       <dl>
         {
           contacts.map((c) => (
@@ -62,22 +62,17 @@ const contacts = [
   :where(.foot-grid > *) {
     grid-column: 1 / -1;
   }
-  .foot-name {
-    font-size: var(--step-2);
-    font-weight: 700;
-    letter-spacing: var(--track-head);
-    line-height: var(--lh-head);
-  }
   .foot-h {
-    font-size: var(--step--1);
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    margin-bottom: var(--s-2);
+    font-size: var(--step-2);
   }
   .foot-item {
     display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: var(--s-2);
+    grid-template-columns: 5.5rem 1fr;
+    column-gap: var(--s-3);
+  }
+  .foot-item dt {
+    color: var(--white);
+    font-weight: 700;
   }
   .foot-item + .foot-item {
     margin-top: var(--s-1);
@@ -92,7 +87,7 @@ const contacts = [
     align-items: baseline;
   }
   @media (min-width: 64rem) {
-    .foot-name {
+    .foot-h {
       grid-column: 1 / span 3;
     }
     .foot-contact {
@@ -100,8 +95,6 @@ const contacts = [
     }
     .foot-colophon {
       grid-column: 10 / span 3;
-      align-self: end;
-      justify-content: flex-end;
     }
   }
 </style>

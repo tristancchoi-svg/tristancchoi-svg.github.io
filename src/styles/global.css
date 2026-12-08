@@ -153,13 +153,18 @@ a:hover {
 }
 
 .section {
-  padding-block: var(--s-8);
+  padding-block: var(--s-6);
   border-top: 1px solid var(--black);
 }
 .section:first-child {
   border-top: 0;
 }
 @media (min-width: 48rem) {
+  .section {
+    padding-block: var(--s-8);
+  }
+}
+@media (min-width: 64rem) {
   .section {
     padding-block: var(--s-10);
   }

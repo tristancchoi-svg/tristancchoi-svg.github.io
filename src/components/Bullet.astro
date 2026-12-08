@@ -4,11 +4,13 @@ interface Props {
   glyph: string;
   tone?: 'black' | 'orange';
   size?: 'sm' | 'md' | 'lg';
+  /** Current-station marker: an orange ring around the bullet. */
+  ring?: boolean;
 }
-const { glyph, tone = 'black', size = 'md' } = Astro.props;
+const { glyph, tone = 'black', size = 'md', ring = false } = Astro.props;
 ---
 
-<span class:list={['bullet', `bullet--${tone}`, `bullet--${size}`]} aria-hidden="true">{glyph}</span>
+<span class:list={['bullet', `bullet--${tone}`, `bullet--${size}`, { 'bullet--ring': ring }]} aria-hidden="true">{glyph}</span>
 
 <style>
   .bullet {
@@ -30,6 +32,11 @@ const { glyph, tone = 'black', size = 'md' } = Astro.props;
   .bullet--orange {
     background: var(--orange);
     color: var(--black);
+  }
+  .bullet--ring {
+    box-shadow:
+      0 0 0 3px var(--orange),
+      0 0 0 5px var(--white);
   }
   .bullet--sm {
     width: var(--bullet-sm);

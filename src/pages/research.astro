@@ -12,7 +12,7 @@ const glauber = await projectHref('glauber-pion-transparency');
   description="Tristan Choi's research: pion nuclear transparency in the e4nu/CLAS12 collaboration, and dark-sky preservation as an environmental justice issue."
   og="research"
 >
-  <Section heading="Pion nuclear transparency" id="pion-h" glyph="1">
+  <Section heading="Pion nuclear transparency" id="pion-h" >
     <div class="prose">
       <p class="meta">Nuclear physics · e4nu/CLAS12 collaboration · University of Southern Maine</p>
       <p>
@@ -34,7 +34,7 @@ const glauber = await projectHref('glauber-pion-transparency');
     </div>
   </Section>
 
-  <Section heading="Dark-sky preservation" id="dark-h" glyph="2">
+  <Section heading="Dark-sky preservation" id="dark-h" >
     <div class="prose">
       <p class="meta">Lang Center Pilot Project · Faculty sponsor: Prof. Jeffrey Hyde</p>
       <p>
@@ -50,10 +50,10 @@ const glauber = await projectHref('glauber-pion-transparency');
           skyprint ? (
             <>
               {' '}
-              Its software side is <a href={skyprint}>SkyPrint</a>.
+              The software is <a href={skyprint}>SkyPrint</a>.
             </>
           ) : (
-            <> Its software side is SkyPrint.</>
+            <> The software is SkyPrint.</>
           )
         }
       </p>

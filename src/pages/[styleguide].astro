@@ -7,7 +7,6 @@ import Base from '../layouts/Base.astro';
 import Section from '../components/Section.astro';
 import Bullet from '../components/Bullet.astro';
 import Timeline from '../components/Timeline.astro';
-import SectionIndex from '../components/SectionIndex.astro';
 
 export function getStaticPaths() {
   return [{ params: { styleguide: '_styleguide' } }];
@@ -77,27 +76,19 @@ const colours = [
       <Bullet glyph="R" size="sm" />
       <Bullet glyph="R" />
       <Bullet glyph="R" size="lg" />
-      <Bullet glyph="R" tone="orange" size="sm" />
-      <Bullet glyph="R" tone="orange" />
-      <Bullet glyph="R" tone="orange" size="lg" />
-      <Bullet glyph="2" />
+      <Bullet glyph="R" size="sm" ring />
+      <Bullet glyph="T" tone="orange" size="lg" />
     </div>
-    <p class="meta sg-gap">White on ink for sections; black on orange marks the current station only.</p>
+    <p class="meta sg-gap">White on ink for stations; an orange ring marks the current one. The orange disc with a black T is reserved for the favicon and share images.</p>
   </Section>
 
   <Section heading="Strip map" id="strip-h" glyph="S">
-    <SectionIndex
-      stations={[
-        { href: '#strip-h', label: 'First', glyph: '1', line: 'One line about the first station.' },
-        { href: '#strip-h', label: 'Second', glyph: '2', line: 'One line about the second station.' },
-        { href: '#strip-h', label: 'Third', glyph: '3', line: 'One line about the third station.' },
-      ]}
-    />
+    <p class="prose">The primary navigation above is the strip map: an orange line through route bullets on equal grid columns, vertical under 48rem. On Home each station adds a one-line description. The current station gets an orange ring.</p>
     <div class="sg-gap">
       <Timeline
         label="Sample timeline"
         entries={[
-          { when: '2026', role: 'Current role', line: 'A filled orange station marks the present.', current: true },
+          { when: 'Current', role: 'Current role', line: 'Current stations are filled black.', current: true },
           { when: '2025', role: 'Earlier role', line: 'Past stations are open rings.' },
         ]}
       />

@@ -1,36 +1,44 @@
 ---
 /**
- * Primary navigation drawn as a subway strip map: an orange line through route bullets.
- * Horizontal from 48rem up, vertical below. Plain <nav><ol>, no JS.
+ * Primary navigation drawn as a subway strip map: an orange line through route bullets,
+ * stations on equal grid columns. Horizontal from 48rem up, vertical below. Plain <nav><ol>, no JS.
+ * On Home it doubles as the section index: each station carries a one-line description.
  */
 import Bullet from './Bullet.astro';
 import { publishedProjects } from '../lib/projects';
 
+interface Props {
+  /** Show one-line descriptions under each station (Home only). */
+  describe?: boolean;
+}
+const { describe = false } = Astro.props;
+
 const hasProjects = (await publishedProjects()).length > 0;
 const stations = [
-  { href: '/', label: 'Home', glyph: 'H' },
-  { href: '/research/', label: 'Research', glyph: 'R' },
-  ...(hasProjects ? [{ href: '/projects/', label: 'Projects', glyph: 'P' }] : []),
-  { href: '/building/', label: 'Building', glyph: 'B' },
-  { href: '/about/', label: 'About', glyph: 'A' },
+  { href: '/', label: 'Home', glyph: 'H', line: '' },
+  { href: '/research/', label: 'Research', glyph: 'R', line: 'Pion nuclear transparency and dark-sky preservation.' },
+  ...(hasProjects ? [{ href: '/projects/', label: 'Projects', glyph: 'P', line: 'Write-ups of my GitHub projects.' }] : []),
+  { href: '/building/', label: 'Building', glyph: 'B', line: 'Goldfish, a social study-tracking app for iOS.' },
+  { href: '/about/', label: 'About', glyph: 'A', line: 'Background, experience and contact.' },
 ];
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
-<nav class="strip" aria-label="Main">
+<nav class:list={['strip', { 'strip--index': describe }]} aria-label="Main">
   <div class="wrap">
-    <ol class="strip-line">
+    <ol class="strip-line" style={`--n: ${stations.length}`}>
       {
         stations.map((s) => {
           const current = isCurrent(s.href);
           return (
             <li class:list={['stop', { 'is-current': current }]}>
               <a href={s.href} aria-current={current ? 'page' : undefined}>
-                <Bullet glyph={s.glyph} tone={current ? 'orange' : 'black'} size="sm" />
+                <Bullet glyph={s.glyph} size="sm" ring={current} />
                 <span class="stop-name">{s.label}</span>
               </a>
+              {describe && s.line && <p class="stop-line">{s.line}</p>}
             </li>
           );
         })
@@ -48,13 +56,13 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    row-gap: var(--s-1);
   }
   .stop {
     position: relative;
   }
-  /* Line segment from this station's bullet centre to the next one. */
+  /* Line segment from this station's bullet centre to the next one (vertical layout). */
   .stop:not(:last-child)::before {
     content: '';
     position: absolute;
@@ -62,20 +70,16 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     left: calc(var(--bullet-sm) / 2 - var(--line) / 2);
     top: calc(var(--bullet-sm) / 2);
     width: var(--line);
-    height: 100%;
+    height: calc(100% + var(--s-1));
   }
   .stop a {
     position: relative;
     display: flex;
     align-items: center;
     gap: var(--s-2);
-    padding-bottom: var(--s-1);
     text-decoration: none;
     font-weight: 700;
     letter-spacing: var(--track-head);
-  }
-  .stop:last-child a {
-    padding-bottom: 0;
   }
   .stop a:hover .stop-name,
   .stop.is-current .stop-name {
@@ -86,25 +90,36 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     text-decoration-thickness: 0.3em;
     text-decoration-skip-ink: none;
   }
+  /* Descriptions only where there is room: on phones the map stays compact. */
+  .stop-line {
+    display: none;
+    margin-top: var(--s-1);
+    padding-left: calc(var(--bullet-sm) + var(--s-2));
+    font-size: var(--step--1);
+    color: var(--gray);
+    max-width: 30ch;
+  }
 
   @media (min-width: 48rem) {
     .strip-line {
-      flex-direction: row;
-    }
-    .stop {
-      width: 9rem;
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      column-gap: var(--gutter);
     }
     .stop:not(:last-child)::before {
       left: calc(var(--bullet-sm) / 2);
       top: calc(var(--bullet-sm) / 2 - var(--line) / 2);
-      width: 100%;
+      width: calc(100% + var(--gutter));
       height: var(--line);
     }
     .stop a {
       flex-direction: column;
       align-items: flex-start;
       gap: var(--s-1);
-      padding-bottom: 0;
+    }
+    .stop-line {
+      display: block;
+      padding-left: 0;
+      padding-right: var(--s-2);
     }
   }
 </style>

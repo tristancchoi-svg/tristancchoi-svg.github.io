@@ -66,7 +66,7 @@ const ogImage = new URL(`/og/${og}.png`, Astro.site).href;
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <SignageBand title={title} subtitle={subtitle} homeLink={!isHome} />
-    <StripMap />
+    <StripMap describe={isHome} />
     <main id="main" tabindex="-1">
       <slot />
     </main>

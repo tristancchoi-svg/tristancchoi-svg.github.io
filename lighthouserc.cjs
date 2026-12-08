@@ -14,7 +14,6 @@ module.exports = {
       staticDistDir: './dist',
       url: ['http://localhost/', firstProject ? `http://localhost/projects/${firstProject}/` : 'http://localhost/research/'],
       numberOfRuns: 3,
-      settings: { preset: 'desktop' },
     },
     assert: {
       assertions: {
