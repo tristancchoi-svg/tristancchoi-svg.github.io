@@ -25,7 +25,7 @@ interface Site {
 
 export const site: Site = {
   name: 'Tristan Choi',
-  tagline: 'Physics · Swarthmore College\u00a0\'29',
+  tagline: 'Physics · Swarthmore\u00a0College\u00a0\'29',
   description:
     'Tristan Choi: physics student at Swarthmore College (Honors Astrophysics, Class of 2029). Nuclear physics research, dark-sky preservation, and Goldfish.',
   githubUrl: `https://github.com/${GITHUB_USER}`,

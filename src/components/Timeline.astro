@@ -15,10 +15,11 @@ const { entries, label } = Astro.props;
 
 <ol class="tl" aria-label={label}>
   {
-    entries.map((e) => (
+    entries.map((e, i) => (
       <li class:list={['tl-stop', { 'is-now': e.current }]}>
         <span class="tl-dot" aria-hidden="true" />
-        <p class="tl-when num">{e.when}</p>
+        {/* Like a zone label on a strip map: print "when" only where it changes. */}
+        <p class:list={['tl-when num', { 'visually-hidden': i > 0 && entries[i - 1]!.when === e.when }]}>{e.when}</p>
         <h3 class="tl-role">{e.role}</h3>
         <p class="tl-line">{e.line}</p>
       </li>
@@ -28,14 +29,14 @@ const { entries, label } = Astro.props;
 
 <style>
   .tl {
-    --dot: 1.25rem;
+    --dot: var(--bullet-sm);
     list-style: none;
     margin: 0;
     padding: 0;
   }
   .tl-stop {
     position: relative;
-    padding-left: calc(var(--dot) + var(--s-3));
+    padding-left: calc(var(--dot) + var(--s-2));
     padding-bottom: var(--s-5);
   }
   .tl-stop:last-child {
@@ -73,6 +74,9 @@ const { entries, label } = Astro.props;
   }
   .tl-role {
     margin-top: var(--s-1);
+  }
+  .visually-hidden + .tl-role {
+    margin-top: 0;
   }
   .tl-line {
     margin-top: var(--s-1);

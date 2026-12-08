@@ -195,8 +195,9 @@ a:hover {
 
 .lede {
   font-size: var(--step-1);
-  line-height: 1.4;
-  max-width: 40ch;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  max-width: 42rem; /* same right edge as 68ch body text */
 }
 
 .meta {

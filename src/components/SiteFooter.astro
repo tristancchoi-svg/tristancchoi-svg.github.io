@@ -58,6 +58,7 @@ const contacts = [
     grid-template-columns: repeat(12, minmax(0, 1fr));
     column-gap: var(--gutter);
     row-gap: var(--s-4);
+    align-items: baseline;
   }
   :where(.foot-grid > *) {
     grid-column: 1 / -1;
@@ -92,6 +93,11 @@ const contacts = [
     }
     .foot-contact {
       grid-column: 4 / span 6;
+    }
+    /* Put each address on the next grid column (the contact block spans 6). */
+    .foot-item {
+      grid-template-columns: calc((100% - 5 * var(--gutter)) / 6) 1fr;
+      column-gap: var(--gutter);
     }
     .foot-colophon {
       grid-column: 10 / span 3;
