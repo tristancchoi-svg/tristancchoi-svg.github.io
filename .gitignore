@@ -33,3 +33,6 @@ qa/
 test-results/
 playwright-report/
 .lighthouseci/
+
+# GitHub profile README (its own repo: tristancchoi-svg/tristancchoi-svg)
+profile-readme/
