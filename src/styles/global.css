@@ -1,0 +1,247 @@
+/* Global rules: reset, type, links, focus, grid. Component styles live in their components. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font);
+  font-size: var(--step-0);
+  line-height: var(--lh-body);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-weight: 700;
+  line-height: var(--lh-head);
+  letter-spacing: var(--track-head);
+}
+
+h1 {
+  font-size: var(--step-6);
+  letter-spacing: var(--track-display);
+}
+h2 {
+  font-size: var(--step-3);
+}
+h3 {
+  font-size: var(--step-1);
+  line-height: 1.2;
+}
+
+p,
+ul,
+ol,
+dl,
+figure,
+blockquote,
+pre {
+  margin: 0;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.num,
+time {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Links: black text, orange underline. Hover thickens the line. ---- */
+a {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: var(--underline);
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: 0.3em;
+  text-decoration-skip-ink: none;
+}
+
+/* ---- Focus: black on white (orange on white is only 2.98:1), orange on black. ---- */
+:focus-visible {
+  outline: 2px solid var(--black);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--orange);
+}
+
+/* ---- Skip link ---- */
+.skip-link {
+  position: absolute;
+  left: var(--page-pad);
+  top: var(--s-1);
+  z-index: 10;
+  padding: var(--s-1) var(--s-2);
+  background: var(--white);
+  color: var(--black);
+  font-weight: 700;
+}
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+/* ---- Page container and 12-column grid ---- */
+.wrap {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/*
+ * The standard Swiss row: a label column (bullet + heading) and a body column.
+ * Stacks under 64rem; side by side above, label in columns 1–3, body in 4–11.
+ */
+.row {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+  row-gap: var(--s-3);
+}
+.row > .row-label,
+.row > .row-body {
+  grid-column: 1 / -1;
+}
+@media (min-width: 64rem) {
+  .row > .row-label {
+    grid-column: 1 / span 3;
+  }
+  .row > .row-body {
+    grid-column: 4 / span 8;
+  }
+}
+
+.section {
+  padding-block: var(--s-8);
+  border-top: 1px solid var(--black);
+}
+.section:first-child {
+  border-top: 0;
+}
+@media (min-width: 48rem) {
+  .section {
+    padding-block: var(--s-10);
+  }
+}
+
+/* ---- Running text ---- */
+.prose {
+  max-width: var(--measure);
+}
+.prose > * + * {
+  margin-top: var(--s-2);
+}
+.prose > h2,
+.prose > h3 {
+  margin-top: var(--s-6);
+}
+.prose > h2 + *,
+.prose > h3 + * {
+  margin-top: var(--s-2);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.2em;
+}
+.prose li + li {
+  margin-top: var(--s-1);
+}
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.4;
+  max-width: 40ch;
+}
+
+.meta {
+  color: var(--gray);
+  font-size: var(--step--1);
+  line-height: 1.5;
+}
+
+.kicker {
+  font-size: var(--step--1);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+pre {
+  padding: var(--s-2) var(--s-3);
+  background: var(--ink);
+  color: var(--white);
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+main:focus {
+  outline: none;
+}

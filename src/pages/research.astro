@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { projectHref } from '../lib/projects';
+
+const skyprint = await projectHref('skyprint');
+const glauber = await projectHref('glauber-pion-transparency');
+---
+
+<Base
+  title="Research"
+  description="Tristan Choi's research: pion nuclear transparency in the e4nu/CLAS12 collaboration, and dark-sky preservation as an environmental justice issue."
+  og="research"
+>
+  <Section heading="Pion nuclear transparency" id="pion-h" glyph="1">
+    <div class="prose">
+      <p class="meta">Nuclear physics · e4nu/CLAS12 collaboration · University of Southern Maine</p>
+      <p>
+        I work with Dr. Brandon Eberly at the University of Southern Maine on pion nuclear transparency, as part of the
+        e4nu effort within the CLAS12 collaboration.
+      </p>
+      <p>
+        Nuclear transparency is the chance that a particle produced inside a nucleus gets out without interacting again on the
+        way. Measuring it for pions tests how well we model what happens inside the nucleus.
+      </p>
+      <p>I have presented this research at the Society of Physics Students.</p>
+      {
+        glauber && (
+          <p>
+            The modelling code is public: <a href={glauber}>Glauber pion transparency</a>.
+          </p>
+        )
+      }
+    </div>
+  </Section>
+
+  <Section heading="Dark-sky preservation" id="dark-h" glyph="2">
+    <div class="prose">
+      <p class="meta">Lang Center Pilot Project · Faculty sponsor: Prof. Jeffrey Hyde</p>
+      <p>
+        This Lang Center Pilot Project treats dark-sky preservation as an environmental justice issue.
+      </p>
+      <p>
+        The fieldwork is comparative, at two sites: the Hanle Dark Sky Reserve in Ladakh, India, and the island nation of Niue.
+      </p>
+      <p>
+        The next step is an instrument: a multispectral sky quality meter built on an ESP32 microcontroller and an AS7341
+        spectral sensor.
+        {
+          skyprint ? (
+            <>
+              {' '}
+              Its software side is <a href={skyprint}>SkyPrint</a>.
+            </>
+          ) : (
+            <> Its software side is SkyPrint.</>
+          )
+        }
+      </p>
+    </div>
+  </Section>
+</Base>

@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import { site } from '../config/site';
+---
+
+<Base title="Building" description="Goldfish, an iOS social study-tracking app co-founded by Tristan Choi, and his work with Swarthmore's Entrepreneurial Society." og="building">
+  <Section heading="Goldfish" id="goldfish-h">
+    <div class="prose">
+      <p class="meta">Co-founder and CEO · iOS</p>
+      <p class="lede">Strava for studying.</p>
+      <p>
+        I co-founded Goldfish and run it as CEO. It is a social study-tracking app for iOS.
+      </p>
+      {
+        site.goldfishUrl && (
+          <p>
+            <a href={site.goldfishUrl}>Goldfish</a>
+          </p>
+        )
+      }
+    </div>
+  </Section>
+
+  <Section heading="On campus" id="campus-h">
+    <div class="prose">
+      <p>I am CISO of Swarthmore's Entrepreneurial Society.</p>
+    </div>
+  </Section>
+</Base>

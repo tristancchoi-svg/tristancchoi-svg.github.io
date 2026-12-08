@@ -1,0 +1,75 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import SignageBand from '../components/SignageBand.astro';
+import StripMap from '../components/StripMap.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { site } from '../config/site';
+
+interface Props {
+  /** Visible page title in the signage band. */
+  title: string;
+  /** <title> text; defaults to "<title> · Tristan Choi". */
+  metaTitle?: string;
+  description: string;
+  subtitle?: string;
+  /** Key of the generated OG image in src/pages/og/[key].png.ts. */
+  og?: string;
+  noindex?: boolean;
+  /** Extra JSON-LD object for this page. */
+  jsonLd?: Record<string, unknown>;
+  /** Home page: name in the band, profile OG type. */
+  isHome?: boolean;
+}
+
+const { title, metaTitle, description, subtitle, og = 'home', noindex = false, jsonLd, isHome = false } = Astro.props;
+const fullTitle = metaTitle ?? (isHome ? `${site.name} · Physics, Swarthmore College` : `${title} · ${site.name}`);
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL(`/og/${og}.png`, Astro.site).href;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+
+    <link rel="preload" href="/fonts/texgyreheros-regular.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/texgyreheros-bold.woff2" as="font" type="font/woff2" crossorigin />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#111111" />
+
+    <meta property="og:type" content={isHome ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${title}: ${site.name}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <SignageBand title={title} subtitle={subtitle} homeLink={!isHome} />
+    <StripMap />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

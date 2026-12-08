@@ -1,0 +1,91 @@
+---
+/** Home-page index: the site's sections as stations on a strip map, each with one line. */
+import Bullet from './Bullet.astro';
+
+interface Station {
+  href: string;
+  label: string;
+  glyph: string;
+  line: string;
+}
+interface Props {
+  stations: Station[];
+}
+const { stations } = Astro.props;
+---
+
+<ol class="idx" style={`--n: ${stations.length}`}>
+  {
+    stations.map((s) => (
+      <li class="idx-stop">
+        <Bullet glyph={s.glyph} size="lg" />
+        <h3 class="idx-name">
+          <a href={s.href}>{s.label}</a>
+        </h3>
+        <p class="idx-line">{s.line}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .idx {
+    --b: 3rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    row-gap: var(--s-4);
+  }
+  .idx-stop {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--b) 1fr;
+    align-content: start;
+    column-gap: var(--s-3);
+    row-gap: var(--s-1);
+  }
+  .idx-stop :global(.bullet) {
+    grid-row: 1 / span 2;
+  }
+  .idx-stop:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: calc(var(--b) / 2 - var(--line) / 2);
+    top: var(--b);
+    height: calc(100% - var(--b) + var(--s-4));
+    width: var(--line);
+    background: var(--orange);
+  }
+  .idx-name {
+    font-size: var(--step-2);
+    align-self: center;
+  }
+  .idx-line {
+    max-width: 32ch;
+  }
+
+  @media (min-width: 64rem) {
+    .idx {
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      column-gap: var(--gutter);
+    }
+    .idx-stop {
+      grid-template-columns: 1fr;
+      row-gap: var(--s-2);
+    }
+    .idx-stop :global(.bullet) {
+      grid-row: auto;
+    }
+    .idx-stop:not(:last-child)::before {
+      left: var(--b);
+      top: calc(var(--b) / 2 - var(--line) / 2);
+      width: calc(100% - var(--b) + var(--gutter));
+      height: var(--line);
+    }
+    .idx-name {
+      align-self: start;
+      margin-top: var(--s-1);
+    }
+  }
+</style>

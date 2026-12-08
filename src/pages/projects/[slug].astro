@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import Figure from '../../components/Figure.astro';
+import { render } from 'astro:content';
+import { publishedProjects, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const list = await publishedProjects();
+  return list.map((p) => ({ params: { slug: p.id }, props: { p } }));
+}
+
+const { p } = Astro.props as { p: Project };
+const { Content } = await render(p);
+const d = p.data;
+---
+
+<Base title={d.title} subtitle={d.pitch} description={d.pitch ?? d.title} og={`project-${p.id}`}>
+  <article class="section proj">
+    <div class="wrap row">
+      <aside class="row-label proj-meta" aria-label="Project details">
+        <h2 class="kicker">Stack</h2>
+        <ul class="proj-stack">{d.stack.map((s) => <li>{s}</li>)}</ul>
+        <h2 class="kicker">Links</h2>
+        <ul class="proj-links">
+          {d.links.github && (
+            <li>
+              <a href={d.links.github}>GitHub</a>
+            </li>
+          )}
+          {d.links.docs && (
+            <li>
+              <a href={d.links.docs}>Documentation</a>
+            </li>
+          )}
+        </ul>
+      </aside>
+      <div class="row-body">
+        {d.hero && <Figure src={d.hero.src} alt={d.hero.alt} caption={d.hero.caption} sourceUrl={d.hero.sourceUrl} loading="eager" />}
+        <div class="prose proj-body">
+          <Content />
+        </div>
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .proj {
+    border-top: 0;
+  }
+  .proj-meta {
+    font-size: var(--step--1);
+  }
+  .proj-meta ul {
+    list-style: none;
+    margin: var(--s-1) 0 var(--s-4);
+    padding: 0;
+  }
+  .proj-meta li + li {
+    margin-top: var(--s-1);
+  }
+  .proj-body {
+    margin-top: var(--s-6);
+  }
+  .proj-body :global(h2) {
+    font-size: var(--step-2);
+  }
+</style>

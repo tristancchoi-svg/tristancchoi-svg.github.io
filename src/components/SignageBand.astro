@@ -1,0 +1,70 @@
+---
+/**
+ * The signage band: full-width black, a thin white rule near the top edge,
+ * white bold text left-aligned on the grid. Used for the page title and the footer only.
+ */
+interface Props {
+  title: string;
+  subtitle?: string;
+  /** Show the small "Tristan Choi" line linking home (every page but Home). */
+  homeLink?: boolean;
+}
+const { title, subtitle, homeLink = false } = Astro.props;
+---
+
+<header class="band on-dark">
+  <div class="wrap band-inner">
+    {
+      homeLink && (
+        <p class="band-home">
+          <a href="/">Tristan Choi</a>
+        </p>
+      )
+    }
+    <h1 class="band-title">{title}</h1>
+    {subtitle && <p class="band-sub">{subtitle}</p>}
+  </div>
+</header>
+
+<style>
+  .band {
+    position: relative;
+    background: var(--ink);
+    color: var(--white);
+    padding-block: var(--s-6) var(--s-5);
+  }
+  .band::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: var(--s-2);
+    height: var(--rule);
+    background: var(--white);
+  }
+  .band-home {
+    font-size: var(--step-0);
+    font-weight: 700;
+    letter-spacing: var(--track-head);
+    margin-bottom: var(--s-2);
+  }
+  .band-home a {
+    text-decoration-color: var(--orange);
+  }
+  .band-title {
+    color: var(--white);
+    max-width: 18ch;
+  }
+  .band-sub {
+    margin-top: var(--s-2);
+    font-size: var(--step-1);
+    line-height: 1.25;
+  }
+  @media (min-width: 48rem) {
+    .band {
+      padding-block: var(--s-8) var(--s-6);
+    }
+    .band::before {
+      top: var(--s-3);
+    }
+  }
+</style>

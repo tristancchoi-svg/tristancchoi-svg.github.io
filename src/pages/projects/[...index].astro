@@ -1,0 +1,23 @@
+---
+/**
+ * /projects/ only builds when at least one project is published.
+ * (A rest parameter set to undefined maps to the folder index.)
+ */
+import Base from '../../layouts/Base.astro';
+import Section from '../../components/Section.astro';
+import ProjectList from '../../components/ProjectList.astro';
+import { publishedProjects } from '../../lib/projects';
+
+export async function getStaticPaths() {
+  const list = await publishedProjects();
+  return list.length ? [{ params: { index: undefined } }] : [];
+}
+
+const projects = await publishedProjects();
+---
+
+<Base title="Projects" description="Tristan Choi's projects on GitHub: what each one does, how it's built and what it found." og="projects">
+  <Section heading="All projects" id="all-h" glyph="P">
+    <ProjectList projects={projects} />
+  </Section>
+</Base>

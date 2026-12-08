@@ -1,0 +1,185 @@
+---
+/**
+ * Kitchen-sink page at /_styleguide. Built through a dynamic route because Astro skips
+ * page files whose names start with "_". Noindexed and filtered out of the sitemap.
+ */
+import Base from '../layouts/Base.astro';
+import Section from '../components/Section.astro';
+import Bullet from '../components/Bullet.astro';
+import Timeline from '../components/Timeline.astro';
+import SectionIndex from '../components/SectionIndex.astro';
+
+export function getStaticPaths() {
+  return [{ params: { styleguide: '_styleguide' } }];
+}
+
+const steps = [
+  ['--step-6', 'Display'],
+  ['--step-5', 'Step 5'],
+  ['--step-4', 'Step 4'],
+  ['--step-3', 'Heading 2'],
+  ['--step-2', 'Section label'],
+  ['--step-1', 'Lede, heading 3'],
+  ['--step-0', 'Body text'],
+  ['--step--1', 'Meta and captions'],
+];
+
+const colours = [
+  { name: 'White', hex: '#FFFFFF', note: 'Background' },
+  { name: 'Black', hex: '#000000', note: 'Text. 21:1 on white' },
+  { name: 'Ink', hex: '#111111', note: 'Large fills. White on ink 18.88:1' },
+  { name: 'Orange', hex: '#FF6319', note: 'Accents only. Black on orange 7.05:1. White on orange 2.98:1 (fails); orange on white 2.98:1 (fails)' },
+  { name: 'Gray', hex: '#6B6B6B', note: 'Secondary text. 5.33:1 on white' },
+];
+---
+
+<Base title="Style guide" description="Design system reference for this site." og="home" noindex>
+  <Section heading="Type scale" id="type-h" glyph="T">
+    <ul class="sg-scale">
+      {
+        steps.map(([v, label]) => (
+          <li>
+            <span class="meta num">{v}</span>
+            <span style={`font-size: var(${v}); font-weight: ${v === '--step-0' || v === '--step--1' ? 400 : 700}`} class="sg-sample">
+              {label}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="prose sg-gap">
+      <p>
+        Body text is TeX Gyre Heros Regular at 18px with a 1.5 line height, kept to 68 characters a line. Numbers that line up use
+        tabular figures: <span class="num">0123456789</span>.
+      </p>
+    </div>
+  </Section>
+
+  <Section heading="Colour" id="colour-h" glyph="C">
+    <ul class="sg-colours">
+      {
+        colours.map((c) => (
+          <li>
+            <span class="sg-swatch" style={`background:${c.hex}`} />
+            <span>
+              <strong>{c.name}</strong> <span class="num">{c.hex}</span>
+              <br />
+              <span class="meta">{c.note}</span>
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section heading="Bullets" id="bullets-h" glyph="B">
+    <div class="sg-row">
+      <Bullet glyph="R" size="sm" />
+      <Bullet glyph="R" />
+      <Bullet glyph="R" size="lg" />
+      <Bullet glyph="R" tone="orange" size="sm" />
+      <Bullet glyph="R" tone="orange" />
+      <Bullet glyph="R" tone="orange" size="lg" />
+      <Bullet glyph="2" />
+    </div>
+    <p class="meta sg-gap">White on ink for sections; black on orange marks the current station only.</p>
+  </Section>
+
+  <Section heading="Strip map" id="strip-h" glyph="S">
+    <SectionIndex
+      stations={[
+        { href: '#strip-h', label: 'First', glyph: '1', line: 'One line about the first station.' },
+        { href: '#strip-h', label: 'Second', glyph: '2', line: 'One line about the second station.' },
+        { href: '#strip-h', label: 'Third', glyph: '3', line: 'One line about the third station.' },
+      ]}
+    />
+    <div class="sg-gap">
+      <Timeline
+        label="Sample timeline"
+        entries={[
+          { when: '2026', role: 'Current role', line: 'A filled orange station marks the present.', current: true },
+          { when: '2025', role: 'Earlier role', line: 'Past stations are open rings.' },
+        ]}
+      />
+    </div>
+  </Section>
+
+  <Section heading="Links and text" id="links-h" glyph="L">
+    <div class="prose">
+      <p>
+        A <a href="#links-h">link in running text</a> is black with a 2px orange underline that thickens on hover. Focus shows a
+        2px black outline.
+      </p>
+      <p class="meta">Meta text in gray for dates, captions and labels.</p>
+      <p>Inline <code>code</code>, and a block:</p>
+      <pre><code>npm run build && npm run qa</code></pre>
+    </div>
+  </Section>
+
+  <Section heading="Figure" id="fig-h" glyph="F">
+    <figure class="sg-fig">
+      <svg viewBox="0 0 800 400" role="img" aria-label="Sample figure: a black line over a white field">
+        <rect width="800" height="400" fill="#fff" stroke="#000" />
+        <polyline fill="none" stroke="#000" stroke-width="3" points="40,340 160,300 280,310 400,220 520,180 640,120 760,60" />
+      </svg>
+      <figcaption>Figures span the content column. The caption sits under a thin black rule.</figcaption>
+    </figure>
+  </Section>
+</Base>
+
+<style>
+  .sg-scale {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .sg-scale li {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    align-items: baseline;
+    gap: var(--s-2);
+    padding-block: var(--s-1);
+    border-top: 1px solid var(--black);
+  }
+  .sg-sample {
+    line-height: var(--lh-head);
+    letter-spacing: var(--track-head);
+  }
+  .sg-gap {
+    margin-top: var(--s-4);
+  }
+  .sg-colours {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-2);
+  }
+  .sg-colours li {
+    display: grid;
+    grid-template-columns: var(--s-8) 1fr;
+    gap: var(--s-2);
+    align-items: start;
+  }
+  .sg-swatch {
+    width: var(--s-8);
+    height: var(--s-8);
+    border: 1px solid var(--black);
+  }
+  .sg-row {
+    display: flex;
+    gap: var(--s-2);
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .sg-fig svg {
+    width: 100%;
+  }
+  .sg-fig figcaption {
+    margin-top: var(--s-1);
+    padding-top: var(--s-1);
+    border-top: 1px solid var(--black);
+    font-size: var(--step--1);
+    color: var(--gray);
+  }
+</style>

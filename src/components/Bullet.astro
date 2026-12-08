@@ -1,0 +1,49 @@
+---
+/** A route bullet: a perfect circle with one centred glyph. Decorative; pair it with visible text. */
+interface Props {
+  glyph: string;
+  tone?: 'black' | 'orange';
+  size?: 'sm' | 'md' | 'lg';
+}
+const { glyph, tone = 'black', size = 'md' } = Astro.props;
+---
+
+<span class:list={['bullet', `bullet--${tone}`, `bullet--${size}`]} aria-hidden="true">{glyph}</span>
+
+<style>
+  .bullet {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    border-radius: 50%;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0;
+    /* Heros caps sit slightly high in the em box; nudge to optical centre. */
+    padding-top: 0.08em;
+    user-select: none;
+  }
+  .bullet--black {
+    background: var(--ink);
+    color: var(--white);
+  }
+  .bullet--orange {
+    background: var(--orange);
+    color: var(--black);
+  }
+  .bullet--sm {
+    width: var(--bullet-sm);
+    height: var(--bullet-sm);
+    font-size: 0.9375rem;
+  }
+  .bullet--md {
+    width: var(--bullet);
+    height: var(--bullet);
+    font-size: 1.25rem;
+  }
+  .bullet--lg {
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.875rem;
+  }
+</style>

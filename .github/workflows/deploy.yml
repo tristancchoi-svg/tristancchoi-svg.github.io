@@ -1,0 +1,73 @@
+name: CI and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  qa:
+    name: Build and QA
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Type check (astro check)
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Content, colour and accessibility tests (Playwright + axe)
+        run: npm run test:e2e
+      - name: Screenshots at 375 / 768 / 1440
+        run: npm run test:screens
+      - name: Link check
+        run: npm run test:links
+      - name: Lighthouse CI (≥ 95 in all four categories)
+        run: npm run test:lhci
+      - name: Upload screenshots and Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: qa-${{ github.sha }}
+          path: |
+            qa/screenshots
+            .lighthouseci
+          retention-days: 14
+
+  build:
+    name: Build for Pages
+    needs: qa
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: withastro/action@v6
+        with:
+          node-version: 24
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

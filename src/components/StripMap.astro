@@ -1,0 +1,110 @@
+---
+/**
+ * Primary navigation drawn as a subway strip map: an orange line through route bullets.
+ * Horizontal from 48rem up, vertical below. Plain <nav><ol>, no JS.
+ */
+import Bullet from './Bullet.astro';
+import { publishedProjects } from '../lib/projects';
+
+const hasProjects = (await publishedProjects()).length > 0;
+const stations = [
+  { href: '/', label: 'Home', glyph: 'H' },
+  { href: '/research/', label: 'Research', glyph: 'R' },
+  ...(hasProjects ? [{ href: '/projects/', label: 'Projects', glyph: 'P' }] : []),
+  { href: '/building/', label: 'Building', glyph: 'B' },
+  { href: '/about/', label: 'About', glyph: 'A' },
+];
+
+const path = Astro.url.pathname.replace(/\/?$/, '/');
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<nav class="strip" aria-label="Main">
+  <div class="wrap">
+    <ol class="strip-line">
+      {
+        stations.map((s) => {
+          const current = isCurrent(s.href);
+          return (
+            <li class:list={['stop', { 'is-current': current }]}>
+              <a href={s.href} aria-current={current ? 'page' : undefined}>
+                <Bullet glyph={s.glyph} tone={current ? 'orange' : 'black'} size="sm" />
+                <span class="stop-name">{s.label}</span>
+              </a>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</nav>
+
+<style>
+  .strip {
+    padding-block: var(--s-3);
+    border-bottom: 1px solid var(--black);
+  }
+  .strip-line {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .stop {
+    position: relative;
+  }
+  /* Line segment from this station's bullet centre to the next one. */
+  .stop:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    background: var(--orange);
+    left: calc(var(--bullet-sm) / 2 - var(--line) / 2);
+    top: calc(var(--bullet-sm) / 2);
+    width: var(--line);
+    height: 100%;
+  }
+  .stop a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: var(--s-2);
+    padding-bottom: var(--s-1);
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: var(--track-head);
+  }
+  .stop:last-child a {
+    padding-bottom: 0;
+  }
+  .stop a:hover .stop-name,
+  .stop.is-current .stop-name {
+    text-decoration: underline var(--orange) var(--underline);
+    text-underline-offset: 0.22em;
+  }
+  .stop a:hover .stop-name {
+    text-decoration-thickness: 0.3em;
+    text-decoration-skip-ink: none;
+  }
+
+  @media (min-width: 48rem) {
+    .strip-line {
+      flex-direction: row;
+    }
+    .stop {
+      width: 9rem;
+    }
+    .stop:not(:last-child)::before {
+      left: calc(var(--bullet-sm) / 2);
+      top: calc(var(--bullet-sm) / 2 - var(--line) / 2);
+      width: 100%;
+      height: var(--line);
+    }
+    .stop a {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--s-1);
+      padding-bottom: 0;
+    }
+  }
+</style>

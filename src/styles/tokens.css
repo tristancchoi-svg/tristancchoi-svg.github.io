@@ -1,0 +1,80 @@
+/* Design tokens. Change a colour or a size here and it changes everywhere. */
+
+@font-face {
+  font-family: 'TeX Gyre Heros';
+  src: url('/fonts/texgyreheros-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TeX Gyre Heros';
+  src: url('/fonts/texgyreheros-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Colour: three plus one gray. Never orange text on white, never white text on orange. */
+  --white: #ffffff;
+  --black: #000000;
+  --ink: #111111; /* large fills: signage bands */
+  --orange: #ff6319;
+  --gray: #6b6b6b; /* secondary text only; 5.33:1 on white */
+
+  /* Type */
+  --font: 'TeX Gyre Heros', 'Nimbus Sans', Arial, sans-serif;
+  --track-head: -0.015em;
+  --track-display: -0.025em;
+  --lh-body: 1.5;
+  --lh-head: 1.05;
+  --measure: 68ch;
+
+  /* Modular scale, ratio 1.25, base 18px (17px under 600px wide). */
+  --step--1: 0.9rem;
+  --step-0: 1.125rem;
+  --step-1: 1.40625rem;
+  --step-2: 1.7578rem;
+  --step-3: 2.1973rem;
+  --step-4: clamp(2.1973rem, 1.6rem + 2.2vw, 2.7466rem);
+  --step-5: clamp(2.7466rem, 1.9rem + 3vw, 3.4332rem);
+  --step-6: clamp(2.7466rem, 1.5rem + 4.6vw, 4.2915rem);
+
+  /* Space: 8px base */
+  --s-1: 0.5rem; /* 8 */
+  --s-2: 1rem; /* 16 */
+  --s-3: 1.5rem; /* 24 */
+  --s-4: 2rem; /* 32 */
+  --s-5: 2.5rem; /* 40 */
+  --s-6: 3rem; /* 48 */
+  --s-8: 4rem; /* 64 */
+  --s-10: 5rem; /* 80 */
+  --s-12: 6rem; /* 96 */
+  --s-16: 8rem; /* 128 */
+
+  /* Grid */
+  --page-max: 82rem; /* 1312px */
+  --page-pad: var(--s-3);
+  --gutter: var(--s-2);
+
+  /* Signage */
+  --rule: 2px;
+  --bullet: 2rem; /* 32px: sits on the 8px grid */
+  --bullet-sm: 1.5rem;
+  --line: 4px; /* strip-map line */
+  --underline: 2px;
+}
+
+@media (max-width: 37.4375rem) {
+  :root {
+    --step-0: 1.0625rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --page-pad: var(--s-6);
+    --gutter: var(--s-4);
+  }
+}

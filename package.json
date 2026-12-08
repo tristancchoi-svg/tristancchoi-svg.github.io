@@ -1,0 +1,36 @@
+{
+  "name": "tristan-site",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "icons": "node scripts/make-icons.ts",
+    "test:e2e": "playwright test tests/content.spec.ts tests/a11y.spec.ts",
+    "test:screens": "playwright test tests/screens.spec.ts",
+    "test:lhci": "lhci autorun",
+    "test:links": "node scripts/check-links.ts",
+    "qa": "npm run check && npm run build && npm run test:e2e && npm run test:screens && npm run test:links && npm run test:lhci",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/sitemap": "^3.7.7",
+    "@resvg/resvg-js": "^2.6.2",
+    "astro": "^7.4.14",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@lhci/cli": "^0.16.1",
+    "@playwright/test": "^1.65.2",
+    "linkinator": "^8.1.0"
+  }
+}

@@ -1,0 +1,107 @@
+---
+import { site } from '../config/site';
+
+const year = new Date().getFullYear();
+const contacts = [
+  { label: 'GitHub', href: site.githubUrl, text: site.githubUrl.replace('https://', '') },
+  ...(site.email ? [{ label: 'Email', href: `mailto:${site.email}`, text: site.email }] : []),
+  ...(site.linkedinUrl
+    ? [{ label: 'LinkedIn', href: site.linkedinUrl, text: site.linkedinUrl.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '') }]
+    : []),
+];
+---
+
+<footer class="foot on-dark">
+  <div class="wrap foot-grid">
+    <p class="foot-name">{site.name}</p>
+    <section class="foot-contact" aria-labelledby="contact-h">
+      <h2 id="contact-h" class="foot-h">Contact</h2>
+      <dl>
+        {
+          contacts.map((c) => (
+            <div class="foot-item">
+              <dt>{c.label}</dt>
+              <dd>
+                <a href={c.href} rel={c.href.startsWith('http') ? 'me' : undefined}>
+                  {c.text}
+                </a>
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+    <p class="foot-colophon">
+      <a href="/colophon/">Colophon</a>
+      <span class="foot-year num">© {year}</span>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    position: relative;
+    background: var(--ink);
+    color: var(--white);
+    padding-block: var(--s-8) var(--s-6);
+  }
+  .foot::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: var(--s-3);
+    height: var(--rule);
+    background: var(--white);
+  }
+  .foot-grid {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    row-gap: var(--s-4);
+  }
+  :where(.foot-grid > *) {
+    grid-column: 1 / -1;
+  }
+  .foot-name {
+    font-size: var(--step-2);
+    font-weight: 700;
+    letter-spacing: var(--track-head);
+    line-height: var(--lh-head);
+  }
+  .foot-h {
+    font-size: var(--step--1);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: var(--s-2);
+  }
+  .foot-item {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: var(--s-2);
+  }
+  .foot-item + .foot-item {
+    margin-top: var(--s-1);
+  }
+  .foot-item dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .foot-colophon {
+    display: flex;
+    gap: var(--s-3);
+    align-items: baseline;
+  }
+  @media (min-width: 64rem) {
+    .foot-name {
+      grid-column: 1 / span 3;
+    }
+    .foot-contact {
+      grid-column: 4 / span 6;
+    }
+    .foot-colophon {
+      grid-column: 10 / span 3;
+      align-self: end;
+      justify-content: flex-end;
+    }
+  }
+</style>
